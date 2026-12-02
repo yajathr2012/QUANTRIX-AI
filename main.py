@@ -662,6 +662,25 @@ async function send() {
     promptBox.value = '';
     history.push({role:'user', content:text});
     add('user', text);
+        // QUANTRIX OFFLINE DEVELOPER RESPONSE
+    const devQuestion =
+        /\b(who|which).{0,30}(developer|developers|creator|creators|founder|founders|made|built|behind)\b|\b(developer|developers|creator|creators|founder|founders)\b/i.test(text);
+
+    if (devQuestion) {
+        const answer = `◈ QUANTRIX AI — DEVELOPMENT TEAM
+
+Developed by:
+
+◆ YAJATH.R
+◆ RISHAN
+
+Built with innovation. Driven by intelligence.`;
+
+        add('assistant', answer);
+        history.push({role:'assistant', content:answer});
+        promptBox.focus();
+        return;
+    }
 
     const out = add('assistant', 'Connecting to QUANTRIX core...');
 
