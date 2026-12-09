@@ -274,7 +274,7 @@ textarea:focus{outline:none;box-shadow:0 0 10px var(--g2)}
 <header>
   <span class="logo">QUANTRIX<b>//</b>AI</span><span class="sp"></span>
   <span class="tag"><i id="dot"></i><span id="status">CHECKING</span></span>
-  <span class="tag" id="model">—</span>
+
   <button class="sm" id="logs" aria-label="Open session logs">Logs</button>
 </header>
 <div id="quote"></div>
@@ -441,14 +441,7 @@ function setBusy(on){
 }
 
 /* ---------- health ---------- */
-async function health(){
-  try {
-    const d = await (await fetch('/api/health')).json();
-    $('#status').textContent = d.cloud_configured ? 'ONLINE' : 'KEY MISSING';
-    $('#dot').className = d.cloud_configured ? 'ok' : 'bad';
-    $('#model').textContent = d.cloud_model;
-  } catch { $('#status').textContent = 'OFFLINE'; $('#dot').className = 'bad'; $('#model').textContent = '—'; }
-}
+
 
 /* ---------- commands ---------- */
 function note(text){ if (!cur.history.length) $('#chat').textContent = ''; bubble('assistant', text); }
@@ -545,7 +538,7 @@ async function run(t){
         const d = JSON.parse(raw);
         if (d.error) throw Error(d.error);
         if (d.token) { answer += d.token; if (!raf) raf = requestAnimationFrame(paint); }
-        if (d.done) $('#model').textContent = d.model;
+       
       }
     }
     paint();
